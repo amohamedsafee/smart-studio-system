@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHĒ STUDIO — Week 1 Wireframes (Client Portal & Staff Workspace)</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --stone: #F3F0EA;
+      --border: #E5E1D8;
+      --ink: #1A1917;
+      --muted: #6E6C66;
+      --green-bg: #E8F3EC;
+      --green-ink: #1E6B3A;
+      --amber-bg: #FDF4E3;
+      --amber-ink: #9A6312;
+      --blue-bg: #EBF2FA;
+      --blue-ink: #1F558C;
+      --red-bg: #FBEAE9;
+      --red-ink: #9E2A2B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .switcher-bar {
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .switcher-tabs { display: flex; gap: 8px; }
+    .switcher-btn {
+      background: transparent;
+      color: #ccc;
+      border: 1px solid #444;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .switcher-btn.active {
+      background: #fff;
+      color: var(--ink);
+      border-color: #fff;
+    }
+    /* Brand Logo from sample.jsx */
+    .brand-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); }
+    .brand-logo-text { display: flex; flex-direction: column; font-size: 9px; font-weight: 700; letter-spacing: 0.14em; line-height: 1.1; }
+    .brand-badge {
+      border: 1.5px solid var(--ink);
+      padding: 4px 7px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+    /* Shared UI */
+    .btn-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--ink); color: #fff; border: none;
+      padding: 9px 18px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: transparent; color: var(--ink); border: 1px solid var(--ink);
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+    }
+    .badge-green { background: var(--green-bg); color: var(--green-ink); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber-ink); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue-ink); }
+    .badge-red { background: var(--red-bg); color: var(--red-ink); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .stat-num { font-size: 26px; font-weight: 700; margin-top: 6px; }
+    .stat-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); }
+    .wire-tag {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+      color: var(--muted); text-transform: uppercase; margin-bottom: 6px;
+    }
+    /* Client Portal Layout */
+    .client-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .client-nav { display: flex; gap: 22px; }
+    .client-nav button {
+      background: none; border: none; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.08em; color: var(--muted); cursor: pointer;
+      padding-bottom: 4px; border-bottom: 2px solid transparent;
+    }
+    .client-nav button.active { color: var(--ink); border-bottom-color: var(--ink); }
+    .container { max-width: 1160px; margin: 0 auto; padding: 28px 24px; }
+    /* Timeline */
+    .timeline { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 8px; }
+    .tl-step { display: flex; flex-direction: column; align-items: center; flex: 1; position: relative; font-size: 12px; }
+    .tl-dot {
+      width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border);
+      background: var(--surface); display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; margin-bottom: 6px; z-index: 2;
+    }
+    .tl-step.done .tl-dot { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .tl-step.current .tl-dot { background: var(--amber-bg); border-color: var(--amber-ink); color: var(--amber-ink); }
+    /* Staff Workspace Layout */
+    .staff-shell { display: flex; min-height: calc(100vh - 46px); }
+    .staff-sidebar {
+      width: 240px; background: var(--surface); border-right: 1px solid var(--border);
+      padding: 20px 14px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .staff-nav-btn {
+      text-align: left; background: none; border: none; padding: 10px 12px;
+      border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--muted);
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .staff-nav-btn.active { background: var(--stone); color: var(--ink); font-weight: 600; }
+    .staff-main { flex: 1; padding: 28px 32px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; font-size: 11px; letter-spacing: 0.08em; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    td { padding: 12px; border-bottom: 1px solid var(--border); }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .pill {
+      padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; }
+    .form-control {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 13px; background: var(--surface);
+    }
+    .hidden { display: none !important; }
+    .alert-conflict {
+      background: var(--red-bg); color: var(--red-ink); border: 1px solid #f2c6c5;
+      padding: 10px 14px; border-radius: 8px; font-size: 12px; margin-bottom: 12px;
+    }
+    @media (max-width: 900px) {
+      .grid-4, .grid-2 { grid-template-columns: 1fr; }
+      .staff-shell { flex-direction: column; }
+      .staff-sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- WIREFRAME MODE SWITCHER -->
+  <div class="switcher-bar">
+    <div><strong>CHĒ STUDIO</strong> — Week 1 Interactive Wireframe Preview</div>
+    <div class="switcher-tabs">
+      <button class="switcher-btn active" onclick="switchWorkspace('client')">Client Portal (/client/*)</button>
+      <button class="switcher-btn" onclick="switchWorkspace('staff')">Staff Workspace (/staff/*)</button>
+    </div>
+  </div>
+
+  <!-- ================= CLIENT PORTAL ================= -->
+  <div id="workspace-client">
+    <header class="client-header">
+      <a href="#" class="brand-logo">
+        <div class="brand-logo-text"><span class="top">PORTRAITS</span><span class="bottom">BY</span></div>
+        <div class="brand-badge"><span>CHĒ</span><span>STUDIO</span></div>
+      </a>
+      <nav class="client-nav">
+        <button class="active" onclick="showClientTab('dashboard', this)">DASHBOARD</button>
+        <button onclick="showClientTab('new-enquiry', this)">NEW ENQUIRY</button>
+        <button onclick="showClientTab('booking-detail', this)">BOOKING DETAIL</button>
+        <button onclick="showClientTab('gallery', this)">MEDIA GALLERY</button>
+      </nav>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="badge badge-amber">Alerts (2)</span>
+        <button class="btn-pill" onclick="showClientTab('new-enquiry', document.querySelectorAll('.client-nav button')[1])">BOOK A SESSION →</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Client Dashboard -->
+      <section id="client-dashboard">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px;">
+          <div>
+            <div class="wire-tag">01 / CLIENT PORTAL OVERVIEW</div>
+            <h1 style="font-size:24px;">Welcome back, Santhosh</h1>
+          </div>
+          <span class="badge badge-blue">Role: CLIENT</span>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:20px;">
+          <div class="card"><div class="stat-label">ACTIVE ENQUIRY</div><div class="stat-num">ENQ-041</div><div style="font-size:12px;color:var(--muted);">Consultation Requested</div></div>
+          <div class="card"><div class="stat-label">UPCOMING SHOOT</div><div class="stat-num">18 Jan</div><div style="font-size:12px;color:var(--muted);">Couple Portraits</div></div>
+          <div class="card"><div class="stat-label">BALANCE DUE</div><div class="stat-num">LKR 45k</div><div style="font-size:12px;color:var(--muted);">50% Paid (LKR 45,000)</div></div>
+          <div class="card"><div class="stat-label">DELIVERED GALLERY</div><div class="stat-num">1 Ready</div><div style="font-size:12px;color:var(--green-ink);">Expires in 14 days</div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <div class="wire-tag">BOOKING LIFECYCLE — BK-2026-108 (COUPLE PORTRAITS)</div>
+          <div class="timeline">
+            <div class="tl-step done"><div class="tl-dot">✓</div><div>Confirmed</div></div>
+            <div class="tl-step done"><div class="tl-dot">✓</div><div>Production</div></div>
+            <div class="tl-step current"><div class="tl-dot">3</div><div>Editing</div></div>
+            <div class="tl-step"><div class="tl-dot">4</div><div>Ready for Review</div></div>
+            <div class="tl-step"><div class="tl-dot">5</div><div>Completed</div></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="wire-tag">RECENT ENQUIRIES & CONSULTATIONS</div>
+            <table>
+              <tr><th>Ref</th><th>Service</th><th>Status</th></tr>
+              <tr><td>ENQ-2026-041</td><td>Fashion Shoot</td><td><span class="badge badge-amber">RESCHEDULE SUGGESTED</span></td></tr>
+              <tr><td>ENQ-2026-038</td><td>Couple Portraits</td><td><span class="badge badge-green">ACCEPTED</span></td></tr>
+            </table>
+          </div>
+          <div class="card">
+            <div class="wire-tag">ACTION REQUIRED</div>
+            <p style="font-size:13px;margin-bottom:12px;"><strong>ENQ-2026-041:</strong> Receptionist suggested <strong>22 Dec, 2:00 PM</strong> for your consultation.</p>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-pill">Accept Slot</button>
+              <button class="btn-outline">Request Another</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Client New Enquiry -->
+      <section id="client-new-enquiry" class="hidden">
+        <div class="wire-tag">02 / SUBMIT ENQUIRY & CONSULTATION REQUEST</div>
+        <h2 style="margin-bottom:16px;">Book a Session / New Enquiry</h2>
+        <div class="card" style="max-width:640px;">
+          <div class="form-group">
+            <label>Service Type (GET /api/service-types)</label>
+            <select class="form-control">
+              <option>Individual Portraits (LKR 30,000)</option>
+              <option>Couple Portraits (LKR 45,000)</option>
+              <option>Family / Group Portraits</option>
+              <option>Fashion Shoot (Get Quote)</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label>Preferred Event Date</label><input type="date" class="form-control" value="2027-01-18" /></div>
+            <div class="form-group"><label>Venue / Location</label><input type="text" class="form-control" placeholder="CHĒ Studio Colombo / Outdoor" /></div>
+          </div>
+          <div class="form-group"><label>Notes & Preferences</label><textarea class="form-control" rows="3" placeholder="Wardrobe, moodboard, or special requirements..."></textarea></div>
+          <div class="form-group">
+            <label><input type="checkbox" checked /> Also request a studio consultation appointment</label>
+          </div>
+          <button class="btn-pill">SUBMIT ENQUIRY →</button>
+        </div>
+      </section>
+
+      <!-- Client Booking Detail -->
+      <section id="client-booking-detail" class="hidden">
+        <div class="wire-tag">03 / BOOKING DETAIL, PAYMENTS & FEEDBACK</div>
+        <h2 style="margin-bottom:16px;">Booking BK-2026-108 — Couple Portraits</h2>
+        <div class="grid-2">
+          <div class="card">
+            <div class="wire-tag">PAYMENT PROGRESS (AT-07)</div>
+            <p style="font-size:13px;margin-bottom:10px;">Agreed: <strong>LKR 90,000</strong> | Paid: <strong>LKR 45,000</strong> | Outstanding: <strong style="color:var(--amber-ink);">LKR 45,000</strong></p>
+            <table>
+              <tr><th>Date</th><th>Method</th><th>Amount</th><th>Status</th></tr>
+              <tr><td>12 Dec</td><td>BANK_TRANSFER</td><td>LKR 45,000</td><td><span class="badge badge-green">PAID</span></td></tr>
+            </table>
+          </div>
+          <div class="card">
+            <div class="wire-tag">CLIENT REVIEW (AT-09 — UNLOCKS ON COMPLETED)</div>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Once your booking is marked <strong>COMPLETED</strong>, you can rate your experience here.</p>
+            <div class="form-group"><label>Rating</label><select class="form-control"><option>★★★★★ (5 / 5)</option><option>★★★★☆ (4 / 5)</option></select></div>
+            <div class="form-group"><label>Comments</label><textarea class="form-control" rows="2" placeholder="Share your experience..."></textarea></div>
+            <button class="btn-pill">SUBMIT REVIEW →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Client Gallery -->
+      <section id="client-gallery" class="hidden">
+        <div class="wire-tag">04 / PROTECTED MEDIA HANDOVER (AT-08)</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <h2>Delivered Gallery — BK-2026-094</h2>
+          <span class="badge badge-amber">Signed URLs expire in 14 days</span>
+        </div>
+        <div class="grid-4">
+          <div class="card" style="text-align:center;padding:40px 16px;background:var(--stone);">Photo 01.jpg<br><br><button class="btn-outline">Download</button></div>
+          <div class="card" style="text-align:center;padding:40px 16px;background:var(--stone);">Photo 02.jpg<br><br><button class="btn-outline">Download</button></div>
+          <div class="card" style="text-align:center;padding:40px 16px;background:var(--stone);">Photo 03.jpg<br><br><button class="btn-outline">Download</button></div>
+          <div class="card" style="text-align:center;padding:40px 16px;background:var(--stone);">Highlight.mp4<br><br><button class="btn-outline">Download</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ================= STAFF WORKSPACE ================= -->
+  <div id="workspace-staff" class="hidden">
+    <div class="staff-shell">
+      <aside class="staff-sidebar">
+        <div style="padding:4px 8px 16px;border-bottom:1px solid var(--border);margin-bottom:10px;">
+          <div class="brand-badge" style="display:inline-flex;margin-bottom:6px;"><span>CHĒ STUDIO</span></div>
+          <div style="font-size:11px;color:var(--muted);">Staff Operations Workspace</div>
+        </div>
+        <button class="staff-nav-btn active" onclick="showStaffTab('enquiries', this)">Enquiry Inbox <span class="badge badge-amber">5</span></button>
+        <button class="staff-nav-btn" onclick="showStaffTab('booking-ops', this)">Booking Operations</button>
+        <button class="staff-nav-btn" onclick="showStaffTab('my-tasks', this)">My Tasks <span class="badge badge-blue">3</span></button>
+        <button class="staff-nav-btn" onclick="showStaffTab('equipment', this)">Equipment Register</button>
+        <button class="staff-nav-btn" onclick="showStaffTab('admin', this)">Admin Reports & Users</button>
+      </aside>
+
+      <main class="staff-main">
+        <!-- Staff Enquiries -->
+        <section id="staff-enquiries">
+          <div class="wire-tag">STAFF / ENQUIRY INBOX & CONSULTATION DECISIONS (AT-02, AT-03)</div>
+          <h1 style="font-size:22px;margin-bottom:14px;">Enquiry Inbox</h1>
+          <div class="filter-pills">
+            <span class="pill active">ALL</span><span class="pill">NEW</span><span class="pill">CONSULTATION</span><span class="pill">ACCEPTED</span><span class="pill">REJECTED</span>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <table>
+                <tr><th>Ref</th><th>Client</th><th>Service</th><th>Status</th></tr>
+                <tr><td><strong>ENQ-041</strong></td><td>Santhosh B.</td><td>Fashion Shoot</td><td><span class="badge badge-amber">CONSULTATION</span></td></tr>
+                <tr><td><strong>ENQ-042</strong></td><td>Amaya P.</td><td>Individual</td><td><span class="badge badge-blue">NEW</span></td></tr>
+                <tr><td><strong>ENQ-040</strong></td><td>Kasun M.</td><td>Corporate</td><td><span class="badge badge-green">ACCEPTED</span></td></tr>
+              </table>
+            </div>
+            <div class="card">
+              <div class="wire-tag">SELECTED: ENQ-041 — CONSULTATION & CONVERSION</div>
+              <p style="font-size:13px;margin-bottom:12px;">Requested Consultation: <strong>21 Dec, 11:00 AM</strong></p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+                <button class="btn-pill">Approve Time</button>
+                <button class="btn-outline">Suggest New Time</button>
+                <button class="btn-outline" style="color:var(--red-ink);border-color:var(--red-ink);">Reject</button>
+              </div>
+              <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+              <button class="btn-pill">Convert Enquiry to Booking →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Staff Booking Operations -->
+        <section id="staff-booking-ops" class="hidden">
+          <div class="wire-tag">STAFF / BOOKING OPERATIONS — BK-2026-108 (AT-04, AT-05, AT-06)</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <h1>BK-2026-108 — Couple Portraits</h1>
+            <div style="display:flex;gap:8px;">
+              <span class="badge badge-blue">Status: PRODUCTION</span>
+              <button class="btn-pill">Advance to EDITING →</button>
+            </div>
+          </div>
+
+          <div class="alert-conflict">
+            <strong>409 Conflict Guard (AT-06):</strong> Equipment <code>CAM-001 (Sony A7R V)</code> is already allocated to <code>BK-2026-104</code> during 18 Jan 10:00–14:00. Select another camera or adjust window.
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="wire-tag">ASSIGNED CREW (STAFF OVERLAP CHECK)</div>
+              <table>
+                <tr><th>Staff</th><th>Role</th><th>Window</th></tr>
+                <tr><td>Nadeesha K.</td><td>Lead Photographer</td><td>18 Jan, 09:00–13:00</td></tr>
+                <tr><td>Ruwan S.</td><td>Lighting Assistant</td><td>18 Jan, 09:00–13:00</td></tr>
+              </table>
+              <button class="btn-outline" style="margin-top:12px;">+ Assign Crew</button>
+            </div>
+            <div class="card">
+              <div class="wire-tag">ALLOCATED EQUIPMENT</div>
+              <table>
+                <tr><th>Code</th><th>Item</th><th>Status</th></tr>
+                <tr><td>LENS-04</td><td>85mm f/1.4 GM</td><td><span class="badge badge-green">ISSUED</span></td></tr>
+                <tr><td>LGT-02</td><td>Profoto B10X Kit</td><td><span class="badge badge-green">ISSUED</span></td></tr>
+              </table>
+              <button class="btn-outline" style="margin-top:12px;">+ Allocate Equipment</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Staff My Tasks -->
+        <section id="staff-my-tasks" class="hidden">
+          <div class="wire-tag">STAFF / MY ASSIGNED TASKS (AT-05)</div>
+          <h1 style="font-size:22px;margin-bottom:14px;">My Tasks</h1>
+          <div class="card">
+            <table>
+              <tr><th>Task</th><th>Booking</th><th>Phase</th><th>Priority</th><th>Status</th></tr>
+              <tr><td>01. Prep studio backdrop & Profoto kit</td><td>BK-2026-108</td><td>PREPARATION</td><td><span class="badge badge-red">HIGH</span></td><td><span class="badge badge-green">DONE</span></td></tr>
+              <tr><td>02. Shoot couple portraits (Studio A)</td><td>BK-2026-108</td><td>SHOOT</td><td><span class="badge badge-red">HIGH</span></td><td><span class="badge badge-amber">IN_PROGRESS</span></td></tr>
+              <tr><td>03. Cull & color grade 40 selects</td><td>BK-2026-105</td><td>EDITING</td><td><span class="badge badge-blue">MEDIUM</span></td><td><span class="badge badge-blue">TODO</span></td></tr>
+            </table>
+          </div>
+        </section>
+
+        <!-- Equipment Register -->
+        <section id="staff-equipment" class="hidden">
+          <div class="wire-tag">STAFF / EQUIPMENT REGISTER</div>
+          <h1 style="font-size:22px;margin-bottom:14px;">Equipment Register</h1>
+          <div class="card">
+            <table>
+              <tr><th>Asset Code</th><th>Item Name</th><th>Category</th><th>Condition</th><th>Availability</th></tr>
+              <tr><td>CAM-001</td><td>Sony A7R V Body</td><td>camera</td><td><span class="badge badge-green">GOOD</span></td><td>Allocated (BK-104)</td></tr>
+              <tr><td>LENS-004</td><td>Sony 85mm f/1.4 GM</td><td>lens</td><td><span class="badge badge-green">GOOD</span></td><td>Available</td></tr>
+              <tr><td>LGT-003</td><td>Godox AD600 Pro</td><td>lighting</td><td><span class="badge badge-amber">NEEDS_REPAIR</span></td><td>Maintenance</td></tr>
+            </table>
+          </div>
+        </section>
+
+        <!-- Admin Reports -->
+        <section id="staff-admin" class="hidden">
+          <div class="wire-tag">ADMIN / REPORTS & AUDIT LOGS</div>
+          <h1 style="font-size:22px;margin-bottom:14px;">Studio Overview & Reports</h1>
+          <div class="grid-4" style="margin-bottom:20px;">
+            <div class="card"><div class="stat-label">MONTHLY REVENUE</div><div class="stat-num">LKR 1.42M</div></div>
+            <div class="card"><div class="stat-label">OUTSTANDING</div><div class="stat-num">LKR 310k</div></div>
+            <div class="card"><div class="stat-label">ACTIVE BOOKINGS</div><div class="stat-num">14</div></div>
+            <div class="card"><div class="stat-label">AVG RATING</div><div class="stat-num">4.8 ★</div></div>
+          </div>
+          <div class="card">
+            <div class="wire-tag">RECENT AUDIT LOGS</div>
+            <table>
+              <tr><th>Timestamp</th><th>Account</th><th>Entity</th><th>Action</th><th>Change</th></tr>
+              <tr><td>19 Dec 06:45</td><td>Amal (ADMIN)</td><td>BOOKING #108</td><td>STATUS_CHANGE</td><td>CONFIRMED → PRODUCTION</td></tr>
+              <tr><td>19 Dec 06:30</td><td>Nimali (ACCOUNTANT)</td><td>PAYMENT #219</td><td>RECORD_PAYMENT</td><td>LKR 45,000 (PAID)</td></tr>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function switchWorkspace(mode) {
+      document.getElementById('workspace-client').classList.toggle('hidden', mode !== 'client');
+      document.getElementById('workspace-staff').classList.toggle('hidden', mode !== 'staff');
+      document.querySelectorAll('.switcher-btn').forEach((b, i) => {
+        b.classList.toggle('active', (mode === 'client' && i === 0) || (mode === 'staff' && i === 1));
+      });
+    }
+    function showClientTab(tabId, btn) {
+      ['dashboard', 'new-enquiry', 'booking-detail', 'gallery'].forEach(id => {
+        document.getElementById('client-' + id).classList.toggle('hidden', id !== tabId);
+      });
+      document.querySelectorAll('.client-nav button').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+    function showStaffTab(tabId, btn) {
+      ['enquiries', 'booking-ops', 'my-tasks', 'equipment', 'admin'].forEach(id => {
+        document.getElementById('staff-' + id).classList.toggle('hidden', id !== tabId);
+      });
+      document.querySelectorAll('.staff-nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
