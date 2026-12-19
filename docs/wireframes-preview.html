@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CHĒ STUDIO — Week 1 Wireframes (Client Portal & Staff Workspace)</title>
+  <title>STUDIO 99 — Week 1 Wireframes (Client Portal & Staff Workspace)</title>
   <style>
     :root {
       --bg: #FAF8F5;
@@ -175,7 +175,7 @@
 
   <!-- WIREFRAME MODE SWITCHER -->
   <div class="switcher-bar">
-    <div><strong>CHĒ STUDIO</strong> — Week 1 Interactive Wireframe Preview</div>
+    <div><strong>STUDIO 99</strong> — Week 1 Interactive Wireframe Preview</div>
     <div class="switcher-tabs">
       <button class="switcher-btn active" onclick="switchWorkspace('client')">Client Portal (/client/*)</button>
       <button class="switcher-btn" onclick="switchWorkspace('staff')">Staff Workspace (/staff/*)</button>
@@ -186,8 +186,8 @@
   <div id="workspace-client">
     <header class="client-header">
       <a href="#" class="brand-logo">
-        <div class="brand-logo-text"><span class="top">PORTRAITS</span><span class="bottom">BY</span></div>
-        <div class="brand-badge"><span>CHĒ</span><span>STUDIO</span></div>
+        <img src="../frontend/public/studio99-logo.png" alt="STUDIO 99" style="height:40px;width:auto;object-fit:contain;" />
+        <span style="font-size:14px;font-weight:700;letter-spacing:0.2em;">STUDIO 99</span>
       </a>
       <nav class="client-nav">
         <button class="active" onclick="showClientTab('dashboard', this)">DASHBOARD</button>
@@ -321,7 +321,10 @@
     <div class="staff-shell">
       <aside class="staff-sidebar">
         <div style="padding:4px 8px 16px;border-bottom:1px solid var(--border);margin-bottom:10px;">
-          <div class="brand-badge" style="display:inline-flex;margin-bottom:6px;"><span>CHĒ STUDIO</span></div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <img src="../frontend/public/studio99-logo.png" alt="STUDIO 99" style="height:34px;width:auto;object-fit:contain;" />
+            <span style="font-size:12px;font-weight:800;letter-spacing:0.14em;">STUDIO 99</span>
+          </div>
           <div style="font-size:11px;color:var(--muted);">Staff Operations Workspace</div>
         </div>
         <button class="staff-nav-btn active" onclick="showStaffTab('enquiries', this)">Enquiry Inbox <span class="badge badge-amber">5</span></button>

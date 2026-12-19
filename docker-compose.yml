@@ -1,0 +1,40 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: smart_studio
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-studio_root_pass}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/smart_studio?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+      DB_USERNAME: root
+      DB_PASSWORD: ${DB_PASSWORD:-studio_root_pass}
+      JWT_SECRET: ${JWT_SECRET:-studio99-production-jwt-secret-key-32bytes-minimum}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-Admin99!ChangeMe}
+      CORS_ALLOWED_ORIGINS: http://localhost:5173,http://localhost:80
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  mysql_data:
