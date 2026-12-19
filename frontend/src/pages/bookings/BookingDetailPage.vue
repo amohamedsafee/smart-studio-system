@@ -106,6 +106,7 @@ onMounted(async () => {
     ]);
     booking.value = bk;
     payments.value = pay;
+    payAmount.value = Math.max(0, pay.outstandingBalance);
     deliveries.value = del;
 
     if (isStaff.value) {
@@ -215,6 +216,7 @@ async function recordPayment() {
   try {
     await operationsApi.recordPayment(bookingId, { amount: payAmount.value, method: payMethod.value });
     payments.value = await operationsApi.getPayments(bookingId);
+    payAmount.value = Math.max(0, payments.value.outstandingBalance);
     feedbackMsg.value = 'Payment recorded.';
   } catch (err: unknown) {
     const e = err as { response?: { data?: { message?: string } } };

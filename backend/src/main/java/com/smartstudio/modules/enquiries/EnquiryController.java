@@ -1,5 +1,6 @@
 package com.smartstudio.modules.enquiries;
 
+import com.smartstudio.core.exception.BadRequestException;
 import com.smartstudio.core.security.AccountPrincipal;
 import com.smartstudio.modules.enquiries.dto.CreateEnquiryRequest;
 import com.smartstudio.modules.enquiries.dto.EnquiryResponse;
@@ -49,6 +50,9 @@ public class EnquiryController {
     public ResponseEntity<EnquiryResponse> updateStatus(
             @PathVariable Long id,
             @RequestBody Map<String, EnquiryStatus> body) {
+        if (body == null || body.get("status") == null) {
+            throw new BadRequestException("status is required");
+        }
         return ResponseEntity.ok(enquiryService.updateStatus(id, body.get("status")));
     }
 }
